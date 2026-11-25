@@ -26,19 +26,36 @@
   }: PropsT = $props();
 </script>
 
-<div class="event-wrapper" class:reversed={direction}>
+<div class="event-wrapper">
+  {#if !direction}
+    {@render eventTitleSegment()}
+  {:else}
+    {@render eventTimeSegment()}
+  {/if}
+  <span class="dot" class:end={isEndEvent}></span>
+  {#if !direction}
+    {@render eventTimeSegment()}
+  {:else}
+    {@render eventTitleSegment()}
+  {/if}
+</div>
+
+{#snippet eventTitleSegment()}
   <span
-    class="event-title"
-    title={duration ? `المدة ${getTermed(duration, "يوم", "أيام")}` : null}
-  >
+    class="event-title event-{direction ? 'left' : 'right'}"
+    title={duration ? `المدة ${getTermed(duration, "يوم", "أيام")}` : null}>
     {eventTitle}
     {#if eventSubtitle}
       <span class="event-subtitle">({eventSubtitle})</span>
     {/if}
   </span>
-  <span class="dot" class:end={isEndEvent}></span>
-  <small class="event-time">{dateTimeFormatter?.(eventTime) ?? eventTime}</small>
-</div>
+{/snippet}
+
+{#snippet eventTimeSegment()}
+  <small class="event-time event-{direction ? 'right' : 'left'}">
+    {dateTimeFormatter?.(eventTime) ?? eventTime}
+  </small>
+{/snippet}
 
 <style>
   .event-wrapper {
@@ -47,21 +64,18 @@
     align-items: center;
 
     display: grid;
-    grid-template-columns: 48% 4px 48%;
-    grid-template-areas: "s dot e";
+    grid-template-columns: subgrid;
+    grid-column: g-start / g-end;
   }
 
   .event-title {
     font-weight: bolder;
     font-size: 1.25rem;
+  }
 
+  .event-right {
     justify-self: end;
-    grid-area: s;
-
-    .reversed & {
-      justify-self: start;
-      grid-area: e;
-    }
+    grid-column: g-start / separator-start;
   }
 
   span,
@@ -69,29 +83,26 @@
     white-space: nowrap;
   }
 
+  small {
+    color: gray;
+  }
+
   .dot {
     background-color: #7cd5e2;
-    padding: 0.25rem;
-    width: 0.25rem;
-    height: 0.25rem;
+    width: 12px;
+    height: 12px;
     border: var(--main-border);
     border-radius: 50%;
-    justify-self: center;
-  }
 
-  .dot.end {
-    background-color: red;
-  }
+    grid-column: separator-start / separator-end;
 
-  .event-time {
-    color: gray;
-
-    justify-self: start;
-    grid-area: e;
-
-    .reversed & {
-      justify-self: end;
-      grid-area: s;
+    &.end {
+      background-color: red;
     }
+  }
+
+  .event-left {
+    justify-self: start;
+    grid-column: separator-end / g-end;
   }
 </style>

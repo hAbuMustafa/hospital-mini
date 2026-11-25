@@ -14,33 +14,41 @@
   }: PropsT = $props();
 </script>
 
-<span
-  class="line"
-  class:fading={indefinite}
-  style:--period-line-height={unifiedSeparators ? 4 : length}
->
+<div class="line-wrapper">
+  <span
+    class="line"
+    class:fading={indefinite}
+    style:--period-line-height={unifiedSeparators ? 4 : length}>
+  </span>
   {#if length}
     <span class="duration">
       ({getTermed(length, "يوم", "أيام")})
     </span>
   {/if}
-</span>
+</div>
 
 <style>
+  .line-wrapper {
+    display: grid;
+    grid-template-columns: subgrid;
+
+    grid-column: g-start / g-end;
+
+    align-items: center;
+    justify-items: center;
+  }
+
   .line {
     width: 2px;
     background: light-dark(gray, #bdbdbd);
     height: calc(var(--period-line-height) * 10px);
 
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: center;
-  }
+    grid-column: separator-start / separator-end;
 
-  .line.fading {
-    background: linear-gradient(light-dark(gray, #bdbdbd), 30%, transparent 99% 1%);
-    height: 80px;
+    &.fading {
+      background: linear-gradient(light-dark(gray, #bdbdbd), 30%, transparent 99% 1%);
+      height: 80px;
+    }
   }
 
   .duration {
@@ -49,5 +57,8 @@
     vertical-align: middle;
 
     white-space: nowrap;
+
+    grid-column: separator-end / g-end;
+    justify-self: start;
   }
 </style>

@@ -45,8 +45,7 @@
     <div class="toggle-wrapper">
       <label
         for="toggle-timeline-length"
-        title={unifiedSeparators ? "إطالة الخطوط نسبيا" : "توحيد طول الخطوط"}
-      >
+        title={unifiedSeparators ? "إطالة الخطوط نسبيا" : "توحيد طول الخطوط"}>
         {#if unifiedSeparators}
           <Maximize2 />
         {:else}
@@ -56,8 +55,7 @@
       <input
         type="checkbox"
         id="toggle-timeline-length"
-        bind:checked={unifiedSeparators}
-      />
+        bind:checked={unifiedSeparators} />
     </div>
   {/if}
   <div class="timeline">
@@ -67,13 +65,11 @@
         eventTime={event[eventTime_name]}
         direction={alternate ? i % 2 === 1 : true}
         duration={periodLengths[i]}
-        {dateTimeFormatter}
-      />
+        {dateTimeFormatter} />
       <Line
         indefinite={i === events.length - 1 && !endEvent_time}
         length={periodLengths[i]}
-        bind:unifiedSeparators
-      />
+        bind:unifiedSeparators />
     {/each}
 
     {#if endEvent_time}
@@ -83,8 +79,7 @@
         eventTime={endEvent_time}
         direction={alternate ? events.length % 2 === 1 : false}
         isEndEvent={true}
-        {dateTimeFormatter}
-      />
+        {dateTimeFormatter} />
     {/if}
   </div>
 </div>
@@ -95,11 +90,10 @@
   }
 
   .timeline {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: [g-start] 1fr [separator-start] 24px [separator-end] 1fr [g-end];
     align-items: center;
     padding: 0.5rem 1rem;
-    flex-grow: 1;
     gap: 0.25rem;
   }
 
