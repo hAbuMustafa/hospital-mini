@@ -1,7 +1,7 @@
 <script lang="ts">
   import { browser } from "$app/env";
-  import Mic from "@lucide/svelte/icons/mic";
-  import MicOff from "@lucide/svelte/icons/mic-off";
+  import Eye from "@lucide/svelte/icons/eye";
+  import EyeOff from "@lucide/svelte/icons/eye-off";
 
   let recording = $state(Boolean(browser ? localStorage.getItem("recording") : false));
 
@@ -17,9 +17,9 @@
 <label>
   <input type="checkbox" bind:checked={recording} />
   {#if recording}
-    <MicOff color="maroon" />
+    <EyeOff color="maroon" />
   {:else}
-    <Mic color="salmon" />
+    <Eye color="salmon" />
   {/if}
 </label>
 
