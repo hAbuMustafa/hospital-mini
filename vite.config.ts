@@ -1,9 +1,11 @@
 import { defineConfig } from "vitest/config";
 import { playwright } from "@vitest/browser-playwright";
 import { sveltekit } from "@sveltejs/kit/vite";
+import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
 
 export default defineConfig({
-  plugins: [sveltekit()],
+  devtools: { apply: "serve" },
+  plugins: [svelteDevtools(), sveltekit()],
   test: {
     expect: { requireAssertions: true },
     projects: [
