@@ -3,8 +3,8 @@ import { GoogleAuth } from "google-auth-library";
 import {
   GOOGLE_CLIENT_EMAIL,
   GOOGLE_PRIVATE_KEY,
-  narcotics_spreadsheetId,
-} from "$env/static/private";
+  narcotics_spreadsheetId
+} from "$app/env/private";
 import { formatDate } from "$lib/date/utils";
 import { logResponseSize } from "../utils";
 

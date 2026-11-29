@@ -1,4 +1,4 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { goto } from "$app/navigation";
 import { authState } from "$lib/auth-client/auth.svelte";
 import { toast } from "svelte-sonner";

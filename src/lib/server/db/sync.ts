@@ -1,8 +1,8 @@
 import {
   drugs_spreadsheetId,
   narcotics_spreadsheetId,
-  patients_spreadsheetId,
-} from "$env/static/private";
+  patients_spreadsheetId
+} from "$app/env/private";
 import { db } from "$lib/server/db";
 import {
   getSheetRange,
@@ -43,10 +43,8 @@ export async function syncPatients() {
     .from(status)
     .where(eq(status.item, "last_patient_fetch"));
 
-  if (
-    lastFetch.length &&
-    new Date().getTime() - lastFetch[0].value_timestamp!.getTime() < 60000 // one minute
-  ) {
+  if (lastFetch.length && new Date().getTime() - lastFetch[0].value_timestamp!.getTime() < 60000) // one minute
+  {
     throw new Error("تم تحديث البيانات بالفعل.");
   }
 
@@ -306,16 +304,10 @@ export async function syncPatients() {
 
 export async function syncDrugs() {
   // 0. Check if can fetch?
+  const lastFetch = await db.select().from(status).where(eq(status.item, "last_drug_fetch"));
 
-  const lastFetch = await db
-    .select()
-    .from(status)
-    .where(eq(status.item, "last_drug_fetch"));
-
-  if (
-    lastFetch.length &&
-    new Date().getTime() - lastFetch[0].value_timestamp!.getTime() < 60000 // one minute
-  ) {
+  if (lastFetch.length && new Date().getTime() - lastFetch[0].value_timestamp!.getTime() < 60000) // one minute
+  {
     throw new Error("تم تحديث البيانات بالفعل.");
   }
 

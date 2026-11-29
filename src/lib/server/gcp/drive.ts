@@ -1,6 +1,6 @@
 import { GoogleAuth } from "google-auth-library";
 import { drive } from "@googleapis/drive";
-import { GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY } from "$env/static/private";
+import { GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY } from "$app/env/private";
 
 const auth = new GoogleAuth({
   scopes: ["https://www.googleapis.com/auth/drive.readonly"],

@@ -1,4 +1,4 @@
-import { building } from "$app/environment";
+import { building } from "$app/env";
 import { auth } from "$lib/server/utils/auth";
 import { svelteKitHandler } from "better-auth/svelte-kit";
 

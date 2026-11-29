@@ -1,8 +1,8 @@
 import {
   drugs_spreadsheetId,
   narcotics_spreadsheetId,
-  patients_spreadsheetId,
-} from "$env/static/private";
+  patients_spreadsheetId
+} from "$app/env/private";
 import { db } from "$lib/server/db";
 import {
   drugs,
@@ -88,21 +88,10 @@ export async function initialize() {
   // 3. PARSE new data
   const seedableDrugs = fetchedDrugs.values.slice(1).map((item) => drugRowToObject(item));
 
-  const seedableAdmissions = fetchedPatient.Admissions.values
-    .slice(1)
-    .map((item) => admissionRowToObject(item));
-
-  const seedableDischarges = fetchedPatient.Discharges.values
-    .slice(1)
-    .map((item) => dischargeRowToObject(item));
-
-  const seedableTransfers = fetchedPatient.Transfers.values
-    .slice(1)
-    .map((item) => transferRowToObject(item));
-
-  const seedableNarcoticsDispensed = fetchedNarcoticsDispensed.values
-    .slice(1)
-    .map((item) => narcoticDispenseRowToObject(item));
+  const seedableAdmissions = fetchedPatient.Admissions.values.slice(1).map((item) => admissionRowToObject(item));
+  const seedableDischarges = fetchedPatient.Discharges.values.slice(1).map((item) => dischargeRowToObject(item));
+  const seedableTransfers = fetchedPatient.Transfers.values.slice(1).map((item) => transferRowToObject(item));
+  const seedableNarcoticsDispensed = fetchedNarcoticsDispensed.values.slice(1).map((item) => narcoticDispenseRowToObject(item));
 
   console.info(formatDate(new Date(), "YYYY-MM-DD (HH:mm:ss)"), "🧮 Processed values");
 
