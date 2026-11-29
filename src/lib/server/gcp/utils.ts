@@ -1,5 +1,5 @@
-import { parseDate, setToEndOfDay } from "$lib/date/utils";
-import { countryMap } from "$lib/utils/countries";
+import { parseDate, setToEndOfDay } from "#lib/date/utils.ts";
+import { countryMap } from "#lib/utils/countries.ts";
 import {
   drugs,
   patientAdmissions,

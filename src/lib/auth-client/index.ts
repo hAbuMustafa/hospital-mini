@@ -1,4 +1,4 @@
-import type { auth } from "$lib/server/utils/auth";
+import type { auth } from "#lib/server/utils/auth.ts";
 import { createAuthClient } from "better-auth/client";
 import {
   adminClient,

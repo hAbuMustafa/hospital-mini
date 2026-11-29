@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { formatDate } from "$lib/date/utils";
+  import { formatDate } from "#lib/date/utils.ts";
   import Lock from "@lucide/svelte/icons/lock-keyhole-open";
   import Locked from "@lucide/svelte/icons/lock";
   import Cancel from "@lucide/svelte/icons/x";
@@ -19,8 +19,8 @@
   import { toast } from "svelte-sonner";
   import { goto } from "$app/navigation";
   import { getSystemFirstDate } from "../../../../CONSTANTS.remote";
-  import Dialog from "$lib/components/Dialog.svelte";
-  import { authState } from "$lib/auth-client/auth.svelte";
+  import Dialog from "#lib/components/Dialog.svelte";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
   import { getDepartments } from "../../../../(admin)/admin.remote";
   import DriveInvoices from "./DriveInvoices.svelte";
 

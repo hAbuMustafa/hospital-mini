@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { formatDate, getTermed } from "$lib/date/utils";
-  import { countryMap, getFlagEmoji } from "$lib/utils/countries";
+  import { formatDate, getTermed } from "#lib/date/utils.ts";
+  import { countryMap, getFlagEmoji } from "#lib/utils/countries.ts";
   import Female from "@lucide/svelte/icons/venus";
   import Inmate from "@lucide/svelte/icons/tally-5";
   import Student from "@lucide/svelte/icons/graduation-cap";
@@ -9,9 +9,9 @@
   import { fly } from "svelte/transition";
   import { getUnlinkedTickets } from "../pharmacy/ticket.remote.js";
   import DispenseToUnregisteredPatient from "../../DispenseToUnregisteredPatient.svelte";
-  import { authState } from "$lib/auth-client/auth.svelte.js";
+  import { authState } from "#lib/auth-client/auth.svelte.js";
   import { getPatientsByWard } from "./patient.remote.js";
-  import FilterBox from "$lib/components/FilterBox.svelte";
+  import FilterBox from "#lib/components/FilterBox.svelte";
 
   const patientsByWard = await getPatientsByWard();
 

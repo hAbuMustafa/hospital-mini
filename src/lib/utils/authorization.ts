@@ -1,4 +1,4 @@
-import { type authState } from "$lib/auth-client/auth.svelte";
+import { type authState } from "#lib/auth-client/auth.svelte.ts";
 
 export function isAdmin(user: typeof authState.user) {
   return user && user?.role === "admin";

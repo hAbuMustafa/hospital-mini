@@ -1,6 +1,6 @@
 <script lang="ts">
-  import PageBorder from "$lib/components/PageBorder.svelte";
-  import { formatDate, getDuration, getTermed } from "$lib/date/utils";
+  import PageBorder from "#lib/components/PageBorder.svelte";
+  import { formatDate, getDuration, getTermed } from "#lib/date/utils.ts";
 
   import { getInvoice } from "../../invoice.remote";
   import { page } from "$app/state";

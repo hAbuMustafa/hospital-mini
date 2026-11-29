@@ -1,6 +1,6 @@
 import { browser } from "$app/env";
 import { goto } from "$app/navigation";
-import { authState } from "$lib/auth-client/auth.svelte";
+import { authState } from "#lib/auth-client/auth.svelte.ts";
 import { toast } from "svelte-sonner";
 
 export function signOutOnShiftEnd() {

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Combobox from "$lib/components/Combobox.svelte";
-  import SelectItemPatient from "$lib/components/SelectItem_Patient.svelte";
+  import Combobox from "#lib/components/Combobox.svelte";
+  import SelectItemPatient from "#lib/components/SelectItem_Patient.svelte";
   import { toast } from "svelte-sonner";
   import { getUnlinkedTickets, linkTickets } from "../ticket.remote";
   import { page } from "$app/state";
-  import TicketNumber from "$lib/components/TicketNumber.svelte";
+  import TicketNumber from "#lib/components/TicketNumber.svelte";
   import { queryPatient } from "../../query.remote";
 
   let unlinked = $derived(await getUnlinkedTickets());

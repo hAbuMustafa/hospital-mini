@@ -1,13 +1,13 @@
 <script lang="ts">
   import { getPharmacyStock } from "./stock.remote";
-  import { formatDate } from "$lib/date/utils";
+  import { formatDate } from "#lib/date/utils.ts";
   import AddStock from "./AddStock.svelte";
   import EditStock from "./EditStock.svelte";
   import EditIcon from "@lucide/svelte/icons/square-pen";
   import AddIcon from "@lucide/svelte/icons/circle-plus";
   import AddToTransferIcon from "@lucide/svelte/icons/arrow-big-left-dash";
   import RemoveFromTransferIcon from "@lucide/svelte/icons/square-x";
-  import { authState } from "$lib/auth-client/auth.svelte";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
   import { SvelteSet } from "svelte/reactivity";
   import TransferStock from "./TransferStock.svelte";
   import { toast } from "svelte-sonner";

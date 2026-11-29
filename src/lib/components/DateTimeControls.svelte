@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { formatDate } from "$lib/date/utils";
+  import { formatDate } from "#lib/date/utils.ts";
 
   type PropsT = {
     from?: string;

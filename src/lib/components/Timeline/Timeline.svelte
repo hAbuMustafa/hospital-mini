@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getDuration } from "$lib/date/utils";
+  import { getDuration } from "#lib/date/utils.ts";
   import Event from "./Event.svelte";
   import Line from "./Line.svelte";
   import Maximize2 from "@lucide/svelte/icons/maximize-2";

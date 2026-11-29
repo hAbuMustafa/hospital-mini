@@ -1,14 +1,14 @@
 <script lang="ts">
   import { enhance } from "$app/forms";
   import { goto } from "$app/navigation";
-  import { authState } from "$lib/auth-client/auth.svelte";
-  import Password from "$lib/components/Forms/Password.svelte";
-  import { getDuration } from "$lib/date/utils";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
+  import Password from "#lib/components/Forms/Password.svelte";
+  import { getDuration } from "#lib/date/utils.ts";
   import {
     egyptianPhoneNumber,
     emailPattern,
     usernamePattern,
-  } from "$lib/utils/patterns";
+  } from "#lib/utils/patterns.ts";
   import { toast } from "svelte-sonner";
   import { getLastPatientFetch } from "../(authed)/CONSTANTS.remote";
   import { page } from "$app/state";

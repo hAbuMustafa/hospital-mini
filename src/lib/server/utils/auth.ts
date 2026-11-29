@@ -1,12 +1,12 @@
 import { betterAuth } from "better-auth/minimal";
 import { admin, customSession, username, phoneNumber } from "better-auth/plugins";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { db } from "$lib/server/db";
+import { db } from "#lib/server/db/index.ts";
 import { PUBLIC_ORIGIN, PUBLIC_ORIGIN_PROD } from "$app/env/public";
 import { sveltekitCookies } from "better-auth/svelte-kit";
 import { getRequestEvent } from "$app/server";
 import { BETTER_AUTH_SECRET } from "$app/env/private";
-import { egyptianPhoneNumber } from "$lib/utils/patterns";
+import { egyptianPhoneNumber } from "#lib/utils/patterns.ts";
 import { otp, user } from "../db/schema";
 import { eq } from "drizzle-orm";
 

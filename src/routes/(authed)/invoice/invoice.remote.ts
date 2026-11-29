@@ -1,6 +1,6 @@
 import { command, form, getRequestEvent, query } from "$app/server";
-import { formatDate } from "$lib/date/utils";
-import { db } from "$lib/server/db/";
+import { formatDate } from "#lib/date/utils.ts";
+import { db } from "#lib/server/db//index.ts";
 import {
   drugs,
   invoiceExtraItems,
@@ -11,7 +11,7 @@ import {
   transactions,
   transactionTickets,
   user,
-} from "$lib/server/db/schema";
+} from "#lib/server/db/schema.ts";
 import { error, invalid } from "@sveltejs/kit";
 import {
   and,
@@ -27,7 +27,7 @@ import {
 } from "drizzle-orm";
 import * as v from "valibot";
 import { getSystemFirstDate } from "../CONSTANTS.remote";
-import { searchDriveFiles } from "$lib/server/gcp/drive";
+import { searchDriveFiles } from "#lib/server/gcp/drive.ts";
 
 export const getPatient = query(v.string(), async (patientId) => {
   const [patient] = await db

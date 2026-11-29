@@ -1,9 +1,9 @@
 <script lang="ts">
   import { toast } from "svelte-sonner";
   import { setSystemFirstDay, startSeed } from "../../admin.remote";
-  import { formatDate, getDuration, getTermed } from "$lib/date/utils";
+  import { formatDate, getDuration, getTermed } from "#lib/date/utils.ts";
   import { getSystemFirstDate } from "../../../CONSTANTS.remote";
-  import Dialog from "$lib/components/Dialog.svelte";
+  import Dialog from "#lib/components/Dialog.svelte";
 </script>
 
 <form

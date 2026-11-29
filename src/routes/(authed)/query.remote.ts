@@ -1,7 +1,7 @@
 import { getRequestEvent, query } from "$app/server";
-import { db } from "$lib/server/db";
-import { drugs, patients_view, stockDrugs } from "$lib/server/db/schema";
-import { fuzzyQuery } from "$lib/server/db/utils";
+import { db } from "#lib/server/db/index.ts";
+import { drugs, patients_view, stockDrugs } from "#lib/server/db/schema.ts";
+import { fuzzyQuery } from "#lib/server/db/utils.ts";
 import {
   and,
   desc,

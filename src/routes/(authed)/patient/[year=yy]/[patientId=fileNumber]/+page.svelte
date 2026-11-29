@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import Timeline from "$lib/components/Timeline/Timeline.svelte";
-  import { formatDate, getDuration, getTermed, getAge } from "$lib/date/utils";
-  import { countryMap, getFlagEmoji } from "$lib/utils/countries";
+  import Timeline from "#lib/components/Timeline/Timeline.svelte";
+  import { formatDate, getDuration, getTermed, getAge } from "#lib/date/utils.ts";
+  import { countryMap, getFlagEmoji } from "#lib/utils/countries.ts";
   import {
     getOtherAdmissions,
     getPatientData,
@@ -10,7 +10,7 @@
   } from "./getPatientHistory.remote";
   import Female from "@lucide/svelte/icons/venus";
   import Male from "@lucide/svelte/icons/mars";
-  import { authState } from "$lib/auth-client/auth.svelte";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
 
   const patientId = [page.params.year, page.params.patientId].join("/");
 

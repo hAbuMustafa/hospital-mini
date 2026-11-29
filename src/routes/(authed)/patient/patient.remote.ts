@@ -1,6 +1,6 @@
 import { query } from "$app/server";
-import { db } from "$lib/server/db";
-import { patients_view } from "$lib/server/db/schema";
+import { db } from "#lib/server/db/index.ts";
+import { patients_view } from "#lib/server/db/schema.ts";
 import { isNull } from "drizzle-orm";
 
 export const getPatientsByWard = query(async () => {

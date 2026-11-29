@@ -1,6 +1,6 @@
-import { formatDate } from "$lib/date/utils";
-import { auth } from "$lib/server/utils/auth";
-import { egyptianPhoneNumber, emailPattern, usernamePattern } from "$lib/utils/patterns";
+import { formatDate } from "#lib/date/utils.ts";
+import { auth } from "#lib/server/utils/auth.ts";
+import { egyptianPhoneNumber, emailPattern, usernamePattern } from "#lib/utils/patterns.ts";
 import { fail } from "@sveltejs/kit";
 
 type IdentifierT = "email" | "phone" | "username";

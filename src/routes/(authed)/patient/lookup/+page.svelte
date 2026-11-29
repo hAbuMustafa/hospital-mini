@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Combobox from "$lib/components/Combobox.svelte";
-  import SelectItemPatient from "$lib/components/SelectItem_Patient.svelte";
+  import Combobox from "#lib/components/Combobox.svelte";
+  import SelectItemPatient from "#lib/components/SelectItem_Patient.svelte";
   import { queryPatient } from "../../query.remote";
 
   let query = $state("");

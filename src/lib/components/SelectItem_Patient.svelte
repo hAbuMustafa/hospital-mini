@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { formatDate } from "$lib/date/utils";
+  import { formatDate } from "#lib/date/utils.ts";
   import Highlight from "./Highlight.svelte";
 
   type PropsT = {

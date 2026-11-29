@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import DateTimeControls from "$lib/components/DateTimeControls.svelte";
-  import TicketDisplay from "$lib/components/TicketDisplay.svelte";
-  import { formatDate, getMonthArabicName } from "$lib/date/utils";
+  import DateTimeControls from "#lib/components/DateTimeControls.svelte";
+  import TicketDisplay from "#lib/components/TicketDisplay.svelte";
+  import { formatDate, getMonthArabicName } from "#lib/date/utils.ts";
   import X from "@lucide/svelte/icons/x";
   import { getTickets } from "../ticket.remote";
 

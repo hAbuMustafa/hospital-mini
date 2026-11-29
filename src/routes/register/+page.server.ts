@@ -1,5 +1,5 @@
-import { formatDate } from "$lib/date/utils";
-import { auth } from "$lib/server/utils/auth";
+import { formatDate } from "#lib/date/utils.ts";
+import { auth } from "#lib/server/utils/auth.ts";
 import { fail } from "@sveltejs/kit";
 import type { BetterAuthError } from "better-auth";
 

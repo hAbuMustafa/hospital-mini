@@ -1,6 +1,6 @@
 import { form, getRequestEvent, query } from "$app/server";
-import { isNarcotic, unacceptedAmount } from "$lib/CONSTANTS";
-import { db } from "$lib/server/db";
+import { isNarcotic, unacceptedAmount } from "#lib/CONSTANTS.ts";
+import { db } from "#lib/server/db/index.ts";
 import {
   departments,
   drugs,
@@ -12,8 +12,8 @@ import {
   transactionTickets,
   unsyncedNarcotics,
   user,
-} from "$lib/server/db/schema";
-import { saveNarcoticTicketToGoogleSheet } from "$lib/server/gcp/sheets";
+} from "#lib/server/db/schema.ts";
+import { saveNarcoticTicketToGoogleSheet } from "#lib/server/gcp/sheets.ts";
 import { error, invalid } from "@sveltejs/kit";
 import {
   and,

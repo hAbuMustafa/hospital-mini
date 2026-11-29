@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { RemoteQueryFunction } from '$app/server';
-  import { returnToInputAfterSelection, useComboboxKeyboardNavigation } from "$lib/attachments";
+  import { returnToInputAfterSelection, useComboboxKeyboardNavigation } from "#lib/attachments.ts";
   import debounce from "lodash-es/debounce";
   import type { Snippet } from "svelte";
   import type { HTMLInputAttributes } from "svelte/elements";

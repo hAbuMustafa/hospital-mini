@@ -3,8 +3,8 @@
   import { toast } from "svelte-sonner";
   import { getTicketForReturn, returnItems } from "../../../ticket.remote";
   import { isReturnable } from "../../../utils";
-  import { formatDate } from "$lib/date/utils";
-  import TicketNumber from "$lib/components/TicketNumber.svelte";
+  import { formatDate } from "#lib/date/utils.ts";
+  import TicketNumber from "#lib/components/TicketNumber.svelte";
 
   const ticketId = Number(page.params.ticketId);
   const ticketItems = getTicketForReturn(ticketId);

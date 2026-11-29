@@ -3,7 +3,7 @@ import {
   narcotics_spreadsheetId,
   patients_spreadsheetId
 } from "$app/env/private";
-import { db } from "$lib/server/db";
+import { db } from "#lib/server/db/index.ts";
 import {
   drugs,
   patientAdmissions,
@@ -12,18 +12,18 @@ import {
   status,
   transactions,
   transactionTickets,
-} from "$lib/server/db/schema";
-import { getSheetRange, getSheetRanges } from "$lib/server/gcp/sheets";
+} from "#lib/server/db/schema.ts";
+import { getSheetRange, getSheetRanges } from "#lib/server/gcp/sheets.ts";
 import {
   admissionRowToObject,
   transferRowToObject,
   dischargeRowToObject,
   drugRowToObject,
   narcoticDispenseRowToObject,
-} from "$lib/server/gcp/utils";
+} from "#lib/server/gcp/utils.ts";
 import { eq, ne, sql } from "drizzle-orm";
 import { reportSheetFetch, reportSheetMultiFetch } from "./utils";
-import { formatDate } from "$lib/date/utils";
+import { formatDate } from "#lib/date/utils.ts";
 
 export async function initialize() {
   // 0. Check if can fetch?

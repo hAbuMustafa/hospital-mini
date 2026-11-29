@@ -1,5 +1,5 @@
 import { command, form, getRequestEvent, query } from "$app/server";
-import { db } from "$lib/server/db";
+import { db } from "#lib/server/db/index.ts";
 import {
   departments,
   drugs,
@@ -8,7 +8,7 @@ import {
   stockDrugTransferStatus,
   stockDrugTransferTicket,
   user,
-} from "$lib/server/db/schema";
+} from "#lib/server/db/schema.ts";
 import { invalid } from "@sveltejs/kit";
 import { and, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";

@@ -1,5 +1,5 @@
 import { form, getRequestEvent, query } from "$app/server";
-import { db } from "$lib/server/db";
+import { db } from "#lib/server/db/index.ts";
 import {
   drugs,
   patientAdmissions,
@@ -7,8 +7,8 @@ import {
   transactions,
   transactionTickets,
   unsyncedNarcotics,
-} from "$lib/server/db/schema";
-import { saveNarcoticTicketToGoogleSheet } from "$lib/server/gcp/sheets";
+} from "#lib/server/db/schema.ts";
+import { saveNarcoticTicketToGoogleSheet } from "#lib/server/gcp/sheets.ts";
 import { invalid } from "@sveltejs/kit";
 import { and, eq, getTableColumns, gte, isNotNull, lte, sql, sum, gt } from "drizzle-orm";
 import * as v from "valibot";

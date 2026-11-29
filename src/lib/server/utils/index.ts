@@ -1,4 +1,4 @@
-import { formatDate } from "$lib/date/utils";
+import { formatDate } from "#lib/date/utils.ts";
 
 export function logResponseSize(title: string, json: any) {
   const bytes = Buffer.byteLength(JSON.stringify(json), "utf8");

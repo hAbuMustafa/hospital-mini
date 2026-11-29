@@ -1,11 +1,11 @@
 <script lang="ts">
   import { enhance } from "$app/forms";
-  import { authState } from "$lib/auth-client/auth.svelte";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
   import {
     egyptianPhoneNumber,
     triadicArabicName,
     usernamePattern,
-  } from "$lib/utils/patterns";
+  } from "#lib/utils/patterns.ts";
   import { toast } from "svelte-sonner";
 
   let name = $state(authState.user?.name);

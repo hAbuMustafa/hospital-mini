@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Dialog from "$lib/components/Dialog.svelte";
+  import Dialog from "#lib/components/Dialog.svelte";
   import { addStock, type getPharmacyStock } from "./stock.remote";
   import { toast } from "svelte-sonner";
-  import AuthzFilter from "$lib/components/AuthzFilter.svelte";
+  import AuthzFilter from "#lib/components/AuthzFilter.svelte";
   import { getDepartments } from "../(admin)/admin.remote";
 
   type PropsT = {

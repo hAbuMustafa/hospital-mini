@@ -1,9 +1,9 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import DateTimeControls from "$lib/components/DateTimeControls.svelte";
-  import FilterBox from "$lib/components/FilterBox.svelte";
-  import TradeNameToggle from "$lib/components/TradeNameToggle.svelte";
-  import { formatDate } from "$lib/date/utils";
+  import DateTimeControls from "#lib/components/DateTimeControls.svelte";
+  import FilterBox from "#lib/components/FilterBox.svelte";
+  import TradeNameToggle from "#lib/components/TradeNameToggle.svelte";
+  import { formatDate } from "#lib/date/utils.ts";
   import { getDrugsTransactionAmountTotals } from "./transactions.remote";
 
   let urlFrom = page.url.searchParams.get("f") ?? formatDate(new Date()) + "T00:00:00";

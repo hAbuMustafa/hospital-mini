@@ -1,11 +1,11 @@
 <script lang="ts">
   import { toast } from "svelte-sonner";
   import { getSessions, deleteSession } from "../../admin.remote";
-  import { formatDate } from "$lib/date/utils";
-  import { authState } from "$lib/auth-client/auth.svelte";
+  import { formatDate } from "#lib/date/utils.ts";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
   import Trash from "@lucide/svelte/icons/trash";
   import Ellipsis from "@lucide/svelte/icons/ellipsis";
-  import Dialog from "$lib/components/Dialog.svelte";
+  import Dialog from "#lib/components/Dialog.svelte";
 
   let sessions = $derived(await getSessions());
 </script>

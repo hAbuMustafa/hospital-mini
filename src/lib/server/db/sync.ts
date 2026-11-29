@@ -3,12 +3,12 @@ import {
   narcotics_spreadsheetId,
   patients_spreadsheetId
 } from "$app/env/private";
-import { db } from "$lib/server/db";
+import { db } from "#lib/server/db/index.ts";
 import {
   getSheetRange,
   getSheetRanges,
   saveNarcoticTicketToGoogleSheetBatch,
-} from "$lib/server/gcp/sheets";
+} from "#lib/server/gcp/sheets.ts";
 import {
   drugs,
   patientAdmissions,
@@ -18,17 +18,17 @@ import {
   transactions,
   transactionTickets,
   unsyncedNarcotics,
-} from "$lib/server/db/schema";
+} from "#lib/server/db/schema.ts";
 import {
   admissionRowToObject,
   transferRowToObject,
   dischargeRowToObject,
   drugRowToObject,
   narcoticDispenseRowToObject,
-} from "$lib/server/gcp/utils";
+} from "#lib/server/gcp/utils.ts";
 import { eq, sql } from "drizzle-orm";
 import { reportSheetMultiFetch, reportSheetFetch } from "./utils";
-import { formatDate } from "$lib/date/utils";
+import { formatDate } from "#lib/date/utils.ts";
 
 export async function syncPatients() {
   // 0. Check if can fetch?

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import Combobox from "$lib/components/Combobox.svelte";
-  import DateControls from "$lib/components/DateControls.svelte";
-  import SelectItemPatient from "$lib/components/SelectItem_Patient.svelte";
-  import { formatDate, setToEndOfDay, setToStartOfDay } from "$lib/date/utils";
+  import Combobox from "#lib/components/Combobox.svelte";
+  import DateControls from "#lib/components/DateControls.svelte";
+  import SelectItemPatient from "#lib/components/SelectItem_Patient.svelte";
+  import { formatDate, setToEndOfDay, setToStartOfDay } from "#lib/date/utils.ts";
   import { queryPatient } from "../../query.remote.js";
   import { getDischargesByPeriod } from "../invoice.remote.js";
 

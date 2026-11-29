@@ -3,9 +3,9 @@
   import { transferStock, type getPharmacyStock } from "./stock.remote";
   import Boxes from "@lucide/svelte/icons/boxes-linked";
   import Bin from "@lucide/svelte/icons/trash";
-  import Dialog from "$lib/components/Dialog.svelte";
+  import Dialog from "#lib/components/Dialog.svelte";
   import { getStockDepartments } from "../(admin)/admin.remote";
-  import { formatDate } from "$lib/date/utils";
+  import { formatDate } from "#lib/date/utils.ts";
   import { toast } from "svelte-sonner";
   import { fly } from "svelte/transition";
 

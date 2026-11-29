@@ -1,5 +1,5 @@
 import { query } from "$app/server";
-import { syncPatients, syncDrugs } from "$lib/server/db/sync";
+import { syncPatients, syncDrugs } from "#lib/server/db/sync.ts";
 import { error } from "@sveltejs/kit";
 
 export const startPatientsSync = query(async () => {

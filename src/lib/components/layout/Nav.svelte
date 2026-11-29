@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { authState } from "$lib/auth-client/auth.svelte";
-  import SyncAll from "$lib/components/layout/SyncAll.svelte";
-  import Filter from "$lib/components/AuthzFilter.svelte";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
+  import SyncAll from "#lib/components/layout/SyncAll.svelte";
+  import Filter from "#lib/components/AuthzFilter.svelte";
   import Recording from "./Recording.svelte";
   import ThemeSelect from "./ThemeSelect.svelte";
 </script>

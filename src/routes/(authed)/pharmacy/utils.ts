@@ -1,4 +1,4 @@
-import { authState } from "$lib/auth-client/auth.svelte";
+import { authState } from "#lib/auth-client/auth.svelte.ts";
 
 export function isReturnable(ticketTimestamp: Date) {
   return (

@@ -1,12 +1,12 @@
 import { getRequestEvent, query } from "$app/server";
-import { formatDate } from "$lib/date/utils";
-import { db } from "$lib/server/db";
+import { formatDate } from "#lib/date/utils.ts";
+import { db } from "#lib/server/db/index.ts";
 import {
   drugs,
   stockDrugs,
   transactions,
   transactionTickets,
-} from "$lib/server/db/schema";
+} from "#lib/server/db/schema.ts";
 import { and, between, count, desc, eq, gt, isNotNull } from "drizzle-orm";
 import * as v from "valibot";
 

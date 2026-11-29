@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { drugs } from "$lib/server/db/schema";
+  import type { drugs } from "#lib/server/db/schema.ts";
   import Highlight from "./Highlight.svelte";
 
   type PropsT = {

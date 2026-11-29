@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { formatDate } from "$lib/date/utils";
-  import type { searchDriveFiles } from "$lib/server/gcp/drive";
+  import { formatDate } from "#lib/date/utils.ts";
+  import type { searchDriveFiles } from "#lib/server/gcp/drive.ts";
   import { getDriveInvoices } from "../../../invoice.remote";
   import Loading from "@lucide/svelte/icons/loader-pinwheel";
 

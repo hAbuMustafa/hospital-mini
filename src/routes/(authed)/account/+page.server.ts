@@ -1,12 +1,12 @@
-import { formatDate } from "$lib/date/utils";
-import { db } from "$lib/server/db/index.js";
-import { otp } from "$lib/server/db/schema.js";
-import { auth } from "$lib/server/utils/auth";
+import { formatDate } from "#lib/date/utils.ts";
+import { db } from "#lib/server/db/index.js";
+import { otp } from "#lib/server/db/schema.js";
+import { auth } from "#lib/server/utils/auth.ts";
 import {
   egyptianPhoneNumber,
   triadicArabicName,
   usernamePattern,
-} from "$lib/utils/patterns";
+} from "#lib/utils/patterns.ts";
 import { fail } from "@sveltejs/kit";
 import { eq } from "drizzle-orm";
 

@@ -1,5 +1,5 @@
 import { building } from "$app/env";
-import { auth } from "$lib/server/utils/auth";
+import { auth } from "#lib/server/utils/auth.ts";
 import { svelteKitHandler } from "better-auth/svelte-kit";
 
 export async function handle({ event, resolve }) {

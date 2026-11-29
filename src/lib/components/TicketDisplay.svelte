@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatDate } from "$lib/date/utils";
+  import { formatDate } from "#lib/date/utils.ts";
   import { isReturnable } from "../../routes/(authed)/pharmacy/utils";
   import TicketNumber from "./TicketNumber.svelte";
 

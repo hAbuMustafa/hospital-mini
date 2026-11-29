@@ -1,13 +1,13 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { formatDate, getAge, getTermed } from "$lib/date/utils";
+  import { formatDate, getAge, getTermed } from "#lib/date/utils.ts";
   import { toast } from "svelte-sonner";
-  import Combobox from "$lib/components/Combobox.svelte";
+  import Combobox from "#lib/components/Combobox.svelte";
   import { scale } from "svelte/transition";
-  import { useKeyboardNavigation } from "$lib/attachments";
-  import SelectItemDrug from "$lib/components/SelectItem_Drug.svelte";
-  import TopPicks from "$lib/components/Dispense/TopPicks.svelte";
-  import { countryMap, getFlagEmoji } from "$lib/utils/countries";
+  import { useKeyboardNavigation } from "#lib/attachments.ts";
+  import SelectItemDrug from "#lib/components/SelectItem_Drug.svelte";
+  import TopPicks from "#lib/components/Dispense/TopPicks.svelte";
+  import { countryMap, getFlagEmoji } from "#lib/utils/countries.ts";
   import Female from "@lucide/svelte/icons/venus";
   import Male from "@lucide/svelte/icons/mars";
   import Lock from "@lucide/svelte/icons/lock-keyhole-open";

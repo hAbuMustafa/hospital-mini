@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import Ticket from "$lib/components/TicketDisplay.svelte";
+  import Ticket from "#lib/components/TicketDisplay.svelte";
   import { getTicket } from "../../ticket.remote.js";
 
   const ticket = await getTicket(Number(page.params.ticketId));

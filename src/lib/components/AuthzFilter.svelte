@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { authState } from "$lib/auth-client/auth.svelte";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
   import {
     departmentNotBlocked,
     roleNotBlocked,
@@ -7,7 +7,7 @@
     departmentIsAllowed,
     roleIsAllowed,
     userIsAllowed,
-  } from "$lib/utils/authorization";
+  } from "#lib/utils/authorization.ts";
   import type { Snippet } from "svelte";
 
   type PropsT = {

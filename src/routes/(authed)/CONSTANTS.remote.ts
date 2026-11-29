@@ -1,6 +1,6 @@
 import { query } from "$app/server";
-import { db } from "$lib/server/db";
-import { status } from "$lib/server/db/schema";
+import { db } from "#lib/server/db/index.ts";
+import { status } from "#lib/server/db/schema.ts";
 import { eq } from "drizzle-orm";
 
 export const getSystemFirstDate = query(async () => {

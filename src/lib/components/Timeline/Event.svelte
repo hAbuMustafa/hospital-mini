@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getTermed } from "$lib/date/utils";
+  import { getTermed } from "#lib/date/utils.ts";
 
   type PropsT = {
     eventTitle: string;

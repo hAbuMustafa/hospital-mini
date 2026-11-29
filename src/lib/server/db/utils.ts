@@ -1,4 +1,4 @@
-import { formatDate } from "$lib/date/utils";
+import { formatDate } from "#lib/date/utils.ts";
 import type { sheets_v4 } from "@googleapis/sheets";
 
 export function fuzzyQuery(text: string) {

@@ -1,4 +1,4 @@
-import { formatDate } from "$lib/date/utils.js";
+import { formatDate } from "#lib/date/utils.js";
 import { error } from "@sveltejs/kit";
 
 export function load({ locals, url }) {

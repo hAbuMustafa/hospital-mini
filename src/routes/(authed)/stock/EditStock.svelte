@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Dialog from "$lib/components/Dialog.svelte";
+  import Dialog from "#lib/components/Dialog.svelte";
   import { editStock, type getPharmacyStock } from "./stock.remote";
   import { toast } from "svelte-sonner";
 

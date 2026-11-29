@@ -5,7 +5,7 @@ import {
   GOOGLE_PRIVATE_KEY,
   narcotics_spreadsheetId
 } from "$app/env/private";
-import { formatDate } from "$lib/date/utils";
+import { formatDate } from "#lib/date/utils.ts";
 import { logResponseSize } from "../utils";
 
 // gather service account key

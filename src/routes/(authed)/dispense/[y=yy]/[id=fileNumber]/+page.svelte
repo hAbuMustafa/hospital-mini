@@ -1,25 +1,25 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { formatDate, getAge, getTermed } from "$lib/date/utils";
+  import { formatDate, getAge, getTermed } from "#lib/date/utils.ts";
   import { toast } from "svelte-sonner";
   import {
     getItemLastDispensed,
     getPatient,
     postTicket,
   } from "../../../pharmacy/ticket.remote";
-  import Combobox from "$lib/components/Combobox.svelte";
+  import Combobox from "#lib/components/Combobox.svelte";
   import { scale } from "svelte/transition";
-  import { useKeyboardNavigation } from "$lib/attachments";
-  import { unacceptedAmount } from "$lib/CONSTANTS";
-  import Highlight from "$lib/components/Highlight.svelte";
-  import Dialog from "$lib/components/Dialog.svelte";
-  import TopPicks from "$lib/components/Dispense/TopPicks.svelte";
-  import { countryMap, getFlagEmoji } from "$lib/utils/countries";
+  import { useKeyboardNavigation } from "#lib/attachments.ts";
+  import { unacceptedAmount } from "#lib/CONSTANTS.ts";
+  import Highlight from "#lib/components/Highlight.svelte";
+  import Dialog from "#lib/components/Dialog.svelte";
+  import TopPicks from "#lib/components/Dispense/TopPicks.svelte";
+  import { countryMap, getFlagEmoji } from "#lib/utils/countries.ts";
   import Female from "@lucide/svelte/icons/venus";
   import Male from "@lucide/svelte/icons/mars";
   import { browser } from "$app/env";
-  import { authState } from "$lib/auth-client/auth.svelte";
+  import { authState } from "#lib/auth-client/auth.svelte.ts";
   import { getDepartments } from "../../../(admin)/admin.remote";
   import { queryDrugFromStock } from "../../../query.remote";
 

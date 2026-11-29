@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatDate } from "$lib/date/utils";
+  import { formatDate } from "#lib/date/utils.ts";
 
   type PropsT = {
     from?: string;

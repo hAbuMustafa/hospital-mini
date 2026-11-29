@@ -1,5 +1,5 @@
-import type { drugs, patients_view } from "$lib/server/db/schema";
-import type { authClient } from "$lib/auth-client";
+import type { drugs, patients_view } from "#lib/server/db/schema.ts";
+import type { authClient } from "#lib/auth-client/index.ts";
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
