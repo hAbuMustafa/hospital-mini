@@ -3,5 +3,10 @@
   "compilerOptions": {
     "sourceMap": true,
     "strict": true
-  }
+  },
+  "include": [
+    "src",
+    "vite.config.ts",
+    "drizzle.config.ts"
+  ]
 }
