@@ -1,10 +1,7 @@
 <script lang="ts">
+  import type { RemoteFormIssue } from '$app/server';
   import { toast } from "svelte-sonner";
-  import {
-    getNotUploadedNarcoticTickets,
-    retryNarcoticUpload,
-  } from "./(authed)/pharmacy/dispense-report/transactions.remote";
-  import type { RemoteFormIssue } from "@sveltejs/kit";
+  import { getNotUploadedNarcoticTickets, retryNarcoticUpload } from "./(authed)/pharmacy/dispense-report/transactions.remote";
 
   const items = getNotUploadedNarcoticTickets();
 </script>

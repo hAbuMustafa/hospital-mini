@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { RemoteQueryFunction } from "@sveltejs/kit";
+  import type { RemoteQueryFunction } from '$app/server';
   import type { Snippet } from "svelte";
   import { toast } from "svelte-sonner";
   import type { HTMLButtonAttributes } from "svelte/elements";
