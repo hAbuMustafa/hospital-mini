@@ -15,13 +15,6 @@ const config = {
     experimental: {
       remoteFunctions: true,
     },
-
-    typescript: {
-      config: (config) => ({
-        ...config,
-        include: [...config.include, "../drizzle.config.ts"],
-      }),
-    },
   },
 };
 
