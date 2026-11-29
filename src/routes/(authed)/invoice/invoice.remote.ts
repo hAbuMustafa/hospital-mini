@@ -1,6 +1,6 @@
 import { command, form, getRequestEvent, query } from "$app/server";
 import { formatDate } from "#lib/date/utils.ts";
-import { db } from "#lib/server/db//index.ts";
+import { db } from "#lib/server/db/index.ts";
 import {
   drugs,
   invoiceExtraItems,
