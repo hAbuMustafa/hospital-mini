@@ -69,7 +69,7 @@ export const getInvoiceMetadata = query(v.number(), async (invoiceNumber) => {
     .leftJoin(user, eq(invoices.issued_by, user.id))
     .where(eq(invoices.id, invoiceNumber));
 
-  if (!invoice) error(404, { message: "لا توجد فاتورة بالرقم المطلوب" });
+  if (!invoice) error(404, "لا توجد فاتورة بالرقم المطلوب");
 
   const [patient] = await db
     .select()

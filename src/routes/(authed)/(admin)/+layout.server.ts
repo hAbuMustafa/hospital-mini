@@ -10,6 +10,6 @@ export function load({ locals, url }) {
       locals.user?.username
     );
 
-    return error(401, { message: "دخول غير مصرح" });
+    return error(401, "دخول غير مصرح");
   }
 }

@@ -15,7 +15,7 @@ export const getPatientData = query(v.string(), async (patientId) => {
     .from(patients_view)
     .where(eq(patients_view.id, patientId));
 
-  if (!patient) return error(404, { message: "المريض غير موجود" });
+  if (!patient) return error(404, "المريض غير موجود");
 
   return patient;
 });
