@@ -5,7 +5,7 @@ import { sveltekit } from "@sveltejs/kit/vite";
 import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
 
 export default defineConfig({
-  // devtools: { apply: "serve" },
+  devtools: process.env.SHOW_DEVTOOLS === "true" ? { apply: "serve" } : undefined,
   plugins: [
     svelteDevtools(),
     sveltekit({
