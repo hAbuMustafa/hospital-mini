@@ -10,5 +10,6 @@
       "database": "./local.db"
     }
   ],
-  "js/ts.tsdk.path": "node_modules\\typescript"
+  "js/ts.tsdk.path": "node_modules\\typescript",
+  "js/ts.experimental.useTsgo": false
 }
