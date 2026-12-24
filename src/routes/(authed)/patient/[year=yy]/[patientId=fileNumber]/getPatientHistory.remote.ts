@@ -1,10 +1,6 @@
 import { query } from "$app/server";
 import { db } from "#lib/server/db/index.ts";
-import {
-  patientAdmissions,
-  patients_view,
-  patientTransfers,
-} from "#lib/server/db/schema.ts";
+import { patients_view, patientTransfers } from "#lib/server/db/schema.ts";
 import { error } from "@sveltejs/kit";
 import { and, desc, eq, ne } from "drizzle-orm";
 import * as v from "valibot";
