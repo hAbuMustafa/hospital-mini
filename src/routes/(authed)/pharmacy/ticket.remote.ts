@@ -4,6 +4,7 @@ import { db } from "#lib/server/db/index.ts";
 import {
   departments,
   drugs,
+  patient,
   patientAdmissions,
   patients_view,
   status,
@@ -471,13 +472,12 @@ export const getUnlinkedTickets = query(async () => {
   const tickets = await db
     .select({
       ...getTableColumns(transactionTickets),
-      patient_name: patientAdmissions.name,
+      patient_name: patient.name,
     })
     .from(transactionTickets)
     .leftJoin(patientAdmissions, eq(transactionTickets.patient_id, patientAdmissions.id))
-    .where(
-      or(notLike(transactionTickets.patient_id, "%/%"), isNull(patientAdmissions.name))
-    );
+    .leftJoin(patient, eq(patientAdmissions.patient_id, patient.id))
+    .where(or(notLike(transactionTickets.patient_id, "%/%"), isNull(patient.name)));
 
   const patientNames = Array.from(new Set(tickets.map((t) => t.patient_id)));
 

@@ -30,18 +30,23 @@ export const drugs = sqliteTable("drugs", {
   tradename: text(),
 });
 
-export const patientAdmissions = sqliteTable("patientAdmissions", {
-  id: text().primaryKey(),
+export const patient = sqliteTable("patient", {
+  id: int().primaryKey({ autoIncrement: true }),
   name: text(),
   id_type: text(),
   id_number: text(),
+  gender: int({ mode: "boolean" }),
+  birthdate: int({ mode: "timestamp" }),
+  nationality: text().default("EG"),
+});
+
+export const patientAdmissions = sqliteTable("patientAdmissions", {
+  id: text().primaryKey(),
+  patient_id: int().references(() => patient.id),
   diagnosis: text(),
   admission_date: int({ mode: "timestamp" }),
   admission_notes: text(),
-  gender: int({ mode: "boolean" }),
-  birthdate: int({ mode: "timestamp" }),
   insured: int({ mode: "boolean" }),
-  nationality: text().default("EG"),
   referred_from: text(),
 });
 
@@ -237,9 +242,9 @@ export const patients_view = sqliteView("patients_view", {
   sql`
 SELECT 
   a.id,
-  a.name,
-  a.id_type,
-  a.id_number,
+  p.name,
+  p.id_type,
+  p.id_number,
   a.diagnosis,
   a.admission_date,
   d.timestamp as discharge_date,
@@ -247,12 +252,13 @@ SELECT
   t.to_ward as ward_on_admission,
   r.to_ward as ward_recent,
   a.admission_notes,
-  a.gender,
-  a.birthdate,
+  p.gender,
+  p.birthdate,
   a.insured,
-  a.nationality,
+  p.nationality,
   a.referred_from
 FROM patientAdmissions a
+LEFT JOIN patient p ON a.patient_id = p.id
 LEFT JOIN patientTransfers t ON a.id = t.patient_id AND t.is_admission = 1
 LEFT JOIN patientDischarges d ON a.id = d.patient_id
 LEFT JOIN recentWards_view r ON a.id = r.patient_id

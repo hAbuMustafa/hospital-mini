@@ -2,6 +2,7 @@ import { form, getRequestEvent, query } from "$app/server";
 import { db } from "#lib/server/db/index.ts";
 import {
   drugs,
+  patient,
   patientAdmissions,
   status,
   transactions,
@@ -53,10 +54,11 @@ export const getNotUploadedNarcoticTickets = query(async () => {
   return await db
     .select({
       ...getTableColumns(unsyncedNarcotics),
-      patient_name: patientAdmissions.name,
+      patient_name: patient.name,
     })
     .from(unsyncedNarcotics)
-    .leftJoin(patientAdmissions, eq(unsyncedNarcotics.patient_id, patientAdmissions.id));
+    .leftJoin(patientAdmissions, eq(unsyncedNarcotics.patient_id, patientAdmissions.id))
+    .leftJoin(patient, eq(patientAdmissions.patient_id, patient.id));
 });
 
 export const retryNarcoticUpload = form(
