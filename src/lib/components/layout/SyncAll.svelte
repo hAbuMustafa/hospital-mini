@@ -24,9 +24,8 @@
       endpoint={startSync}
       aria-label="تحديث جميع البيانات"
       title="تحديث جميع البيانات"
-      disabled={loading}
-    >
-      <RefreshCwIcon size="2rem" />
+      disabled={loading}>
+      <RefreshCwIcon class="refresh-icon" />
     </SyncButton>
   </Filter>
 
@@ -35,11 +34,10 @@
     endpoint={startPatientsSync}
     aria-label="تحديث بيانات المرضى"
     title="تحديث بيانات المرضى"
-    disabled={loading}
-  >
-    <RefreshCwIcon size="2rem" />
-    <span class="embedded">
-      <PersonIcon size="16px" class="embedded" color="lightgreen" />
+    disabled={loading}>
+    <PersonIcon color="lightgreen" />
+    <span class="refresh-indicator">
+      <RefreshCwIcon size="16px" class="refresh-icon" />
     </span>
   </SyncButton>
 
@@ -49,24 +47,20 @@
       endpoint={startDrugSync}
       aria-label="تحديث بيانات الأدوية"
       title="تحديث بيانات الأدوية"
-      disabled={loading}
-    >
-      <RefreshCwIcon size="2rem" />
-      <span class="embedded">
-        <DrugIcon size="16px" class="embedded" color="light-dark(maroon, salmon)" />
+      disabled={loading}>
+      <DrugIcon color="light-dark(maroon, salmon)" />
+      <span class="refresh-indicator">
+        <RefreshCwIcon size="16px" class="refresh-icon" />
       </span>
     </SyncButton>
   </Filter>
 </div>
 
 <style>
-  .embedded {
+  .refresh-indicator {
     position: absolute;
-    inset: 0;
-
+    inset-inline-start: 0;
+    inset-block-end: 0;
     display: flex;
-
-    align-items: center;
-    justify-content: center;
   }
 </style>

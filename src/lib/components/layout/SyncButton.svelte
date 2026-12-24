@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { RemoteQueryFunction } from '$app/server';
+  import type { RemoteQueryFunction } from "$app/server";
   import type { Snippet } from "svelte";
   import { toast } from "svelte-sonner";
   import type { HTMLButtonAttributes } from "svelte/elements";
@@ -32,8 +32,7 @@
 
     loading = false;
   }}
-  {...rest}
->
+  {...rest}>
   {@render children()}
 </button>
 
@@ -50,14 +49,14 @@
     }
 
     &:hover {
-      :global(> svg) {
+      :global(svg.refresh-icon) {
         filter: drop-shadow(0px 0px 4px lightgreen);
         animation: spin 5s linear infinite;
       }
     }
 
     &.loading {
-      :global(> svg) {
+      :global(svg.refresh-icon) {
         animation: spin 1s linear infinite;
       }
     }
