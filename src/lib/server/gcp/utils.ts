@@ -2,29 +2,35 @@ import { parseDate, setToEndOfDay } from "#lib/date/utils.ts";
 import { countryMap } from "#lib/utils/countries.ts";
 import {
   drugs,
+  patient,
   patientAdmissions,
   patientDischarges,
   patientTransfers,
   transactions,
 } from "../db/schema";
 
-export function admissionRowToObject(
-  row: string[]
-): typeof patientAdmissions.$inferInsert & { ward_on_admission: string } {
+export function admissionRowToObject(row: string[]): {
+  admission: typeof patientAdmissions.$inferInsert & { ward_on_admission: string };
+  patient: typeof patient.$inferInsert;
+} {
   return {
-    id: row[0],
-    name: row[1],
-    id_type: row[2],
-    id_number: row[3],
-    diagnosis: row[4],
-    admission_date: parseDate(row[5]),
-    ward_on_admission: row[9],
-    admission_notes: row[10],
-    gender: row[12] !== "" ? Boolean(Number(row[12])) : undefined,
-    birthdate: row[13] ? parseDate(row[13]) : undefined,
-    insured: row[14] !== "" ? Boolean(Number(row[14])) : undefined,
-    nationality: row[16] !== "" ? (countryMap.get(row[16]) ?? row[16]) : undefined,
-    referred_from: row[17],
+    admission: {
+      file_number: row[0],
+      diagnosis: row[4],
+      admission_date: parseDate(row[5]),
+      admission_notes: row[10],
+      insured: row[14] !== "" ? Boolean(Number(row[14])) : undefined,
+      referred_from: row[17],
+      ward_on_admission: row[9],
+    },
+    patient: {
+      name: row[1],
+      id_type: row[2],
+      id_number: row[3],
+      gender: row[12] !== "" ? Boolean(Number(row[12])) : undefined,
+      birthdate: row[13] ? parseDate(row[13]) : undefined,
+      nationality: row[16] !== "" ? (countryMap.get(row[16]) ?? row[16]) : undefined,
+    },
   };
 }
 

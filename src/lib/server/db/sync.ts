@@ -1,7 +1,7 @@
 import {
   drugs_spreadsheetId,
   narcotics_spreadsheetId,
-  patients_spreadsheetId
+  patients_spreadsheetId,
 } from "$app/env/private";
 import { db } from "#lib/server/db/index.ts";
 import {
@@ -11,6 +11,7 @@ import {
 } from "#lib/server/gcp/sheets.ts";
 import {
   drugs,
+  patient,
   patientAdmissions,
   patientDischarges,
   patientTransfers,
@@ -43,7 +44,10 @@ export async function syncPatients() {
     .from(status)
     .where(eq(status.item, "last_patient_fetch"));
 
-  if (lastFetch.length && new Date().getTime() - lastFetch[0].value_timestamp!.getTime() < 60000) // one minute
+  if (
+    lastFetch.length &&
+    new Date().getTime() - lastFetch[0].value_timestamp!.getTime() < 60000
+  ) // one minute
   {
     throw new Error("تم تحديث البيانات بالفعل.");
   }
@@ -99,21 +103,46 @@ export async function syncPatients() {
     if (fetchedPatientsData.Admissions.values) {
       const seedableAdmissions = fetchedPatientsData.Admissions.values.map((item) =>
         admissionRowToObject(item)
-      ) as unknown as (typeof patientAdmissions.$inferInsert & {
-        ward_on_admission: string;
-      })[];
+      );
 
-      await tx.transaction(async (tx2) => {
-        await tx2.insert(patientTransfers).values(
-          seedableAdmissions.map((p) => ({
-            patient_id: p.id,
-            timestamp: p.admission_date,
-            to_ward: p.ward_on_admission,
+      for (const admission of seedableAdmissions) {
+        await tx.transaction(async (tx2) => {
+          await tx2.insert(patientTransfers).values({
+            patient_id: admission.admission.file_number as string,
+            timestamp: admission.admission.admission_date as Date,
+            to_ward: admission.admission.ward_on_admission as string,
             is_admission: true,
-          }))
-        );
-        await tx2.insert(patientAdmissions).values(seedableAdmissions);
-      });
+          });
+
+          let [patientRecord] = admission.patient.id_number
+            ? await tx2
+                .select()
+                .from(patient)
+                .where(eq(patient.id_number, admission.patient.id_number))
+            : await tx2
+                .select()
+                .from(patient)
+                .where(eq(patient.name, admission.patient.name!));
+
+          if (!patientRecord) {
+            patientRecord = await tx2
+              .insert(patient)
+              .values(admission.patient)
+              .returning()
+              .then(([record]) => record);
+          }
+
+          await tx2.insert(patientAdmissions).values({
+            file_number: admission.admission.file_number,
+            patient_id: patientRecord.id,
+            diagnosis: admission.admission.diagnosis,
+            admission_date: admission.admission.admission_date,
+            admission_notes: admission.admission.admission_notes,
+            insured: admission.admission.insured,
+            referred_from: admission.admission.referred_from,
+          });
+        });
+      }
 
       const [newCount] = await tx
         .insert(status)
@@ -304,9 +333,15 @@ export async function syncPatients() {
 
 export async function syncDrugs() {
   // 0. Check if can fetch?
-  const lastFetch = await db.select().from(status).where(eq(status.item, "last_drug_fetch"));
+  const lastFetch = await db
+    .select()
+    .from(status)
+    .where(eq(status.item, "last_drug_fetch"));
 
-  if (lastFetch.length && new Date().getTime() - lastFetch[0].value_timestamp!.getTime() < 60000) // one minute
+  if (
+    lastFetch.length &&
+    new Date().getTime() - lastFetch[0].value_timestamp!.getTime() < 60000
+  ) // one minute
   {
     throw new Error("تم تحديث البيانات بالفعل.");
   }

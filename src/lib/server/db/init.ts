@@ -1,11 +1,12 @@
 import {
   drugs_spreadsheetId,
   narcotics_spreadsheetId,
-  patients_spreadsheetId
+  patients_spreadsheetId,
 } from "$app/env/private";
 import { db } from "#lib/server/db/index.ts";
 import {
   drugs,
+  patient,
   patientAdmissions,
   patientDischarges,
   patientTransfers,
@@ -88,10 +89,18 @@ export async function initialize() {
   // 3. PARSE new data
   const seedableDrugs = fetchedDrugs.values.slice(1).map((item) => drugRowToObject(item));
 
-  const seedableAdmissions = fetchedPatient.Admissions.values.slice(1).map((item) => admissionRowToObject(item));
-  const seedableDischarges = fetchedPatient.Discharges.values.slice(1).map((item) => dischargeRowToObject(item));
-  const seedableTransfers = fetchedPatient.Transfers.values.slice(1).map((item) => transferRowToObject(item));
-  const seedableNarcoticsDispensed = fetchedNarcoticsDispensed.values.slice(1).map((item) => narcoticDispenseRowToObject(item));
+  const seedableAdmissions = fetchedPatient.Admissions.values
+    .slice(1)
+    .map((item) => admissionRowToObject(item));
+  const seedableDischarges = fetchedPatient.Discharges.values
+    .slice(1)
+    .map((item) => dischargeRowToObject(item));
+  const seedableTransfers = fetchedPatient.Transfers.values
+    .slice(1)
+    .map((item) => transferRowToObject(item));
+  const seedableNarcoticsDispensed = fetchedNarcoticsDispensed.values
+    .slice(1)
+    .map((item) => narcoticDispenseRowToObject(item));
 
   console.info(formatDate(new Date(), "YYYY-MM-DD (HH:mm:ss)"), "🧮 Processed values");
 
@@ -107,15 +116,39 @@ export async function initialize() {
     for (const admission of seedableAdmissions) {
       await db.transaction(async (tx) => {
         await tx.insert(patientTransfers).values({
-          patient_id: admission.id as string,
-          timestamp: admission.admission_date as Date,
-          to_ward: admission.ward_on_admission as string,
+          patient_id: admission.admission.file_number as string,
+          timestamp: admission.admission.admission_date as Date,
+          to_ward: admission.admission.ward_on_admission as string,
           is_admission: true,
         });
 
-        await tx
-          .insert(patientAdmissions)
-          .values(admission as unknown as typeof patientAdmissions.$inferInsert);
+        let [patientRecord] = admission.patient.id_number
+          ? await tx
+              .select()
+              .from(patient)
+              .where(eq(patient.id_number, admission.patient.id_number))
+          : await tx
+              .select()
+              .from(patient)
+              .where(eq(patient.name, admission.patient.name!));
+
+        if (!patientRecord) {
+          patientRecord = await tx
+            .insert(patient)
+            .values(admission.patient)
+            .returning()
+            .then(([record]) => record);
+        }
+
+        await tx.insert(patientAdmissions).values({
+          file_number: admission.admission.file_number,
+          patient_id: patientRecord.id,
+          diagnosis: admission.admission.diagnosis,
+          admission_date: admission.admission.admission_date,
+          admission_notes: admission.admission.admission_notes,
+          insured: admission.admission.insured,
+          referred_from: admission.admission.referred_from,
+        });
       });
     }
 
