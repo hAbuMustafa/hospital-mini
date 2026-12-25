@@ -71,8 +71,7 @@
         class:is-economic={patient.insured ||
           ["رعاية أ", "رعاية ب", "ثاني ج", "ثاني د"].some((w) =>
             patient.wards.includes(w)
-          )}
-      >
+          )}>
         <td>
           <a href="/patient/{patient.id}" class="btn pii">{patient.id}</a>
         </td>
@@ -98,7 +97,10 @@
 
 <Combobox bind:query={patientQuery} endpoint={queryPatient} placeholder="بحث عن مريض">
   {#snippet itemSnippet(patient: PatientT)}
-    <SelectItemPatient {patient} query={patientQuery} href={`create/${patient.id}`} />
+    <SelectItemPatient
+      {patient}
+      query={patientQuery}
+      href={`create/${patient.file_number}`} />
   {/snippet}
 </Combobox>
 

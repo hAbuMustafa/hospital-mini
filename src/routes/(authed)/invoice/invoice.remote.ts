@@ -33,7 +33,7 @@ export const getPatient = query(v.string(), async (patientId) => {
   const [patient] = await db
     .select()
     .from(patients_view)
-    .where(eq(patients_view.id, patientId));
+    .where(eq(patients_view.file_number, patientId));
 
   return patient;
 });
@@ -42,7 +42,7 @@ export const getPatientWithTransfers = query(v.string(), async (patientId) => {
   const [patient] = await db
     .select()
     .from(patients_view)
-    .where(eq(patients_view.id, patientId));
+    .where(eq(patients_view.file_number, patientId));
 
   const transfers = await db
     .select({
@@ -74,7 +74,7 @@ export const getInvoiceMetadata = query(v.number(), async (invoiceNumber) => {
   const [patient] = await db
     .select()
     .from(patients_view)
-    .where(eq(patients_view.id, invoice.patient_id));
+    .where(eq(patients_view.file_number, invoice.patient_id));
 
   return { ...invoice, patient };
 });
@@ -213,18 +213,18 @@ export const getDischargesByPeriod = query(
   async (data) => {
     return await db
       .select({
-        id: patients_view.id,
+        id: patients_view.file_number,
         name: patients_view.name,
         insured: patients_view.insured,
         ward_on_admission: patients_view.ward_on_admission,
         admission_date: patients_view.admission_date,
         discharge_date: patients_view.discharge_date,
         wards:
-          sql<string>`(SELECT string_agg(${patientTransfers.to_ward}, ' - ') FROM ${patientTransfers} WHERE ${patientTransfers}.${patientTransfers.patient_id} = ${patients_view}.${patients_view.id} GROUP BY ${patientTransfers}.${patientTransfers.patient_id})`.as(
+          sql<string>`(SELECT string_agg(${patientTransfers.to_ward}, ' - ') FROM ${patientTransfers} WHERE ${patientTransfers}.${patientTransfers.patient_id} = ${patients_view}.${patients_view.file_number} GROUP BY ${patientTransfers}.${patientTransfers.patient_id})`.as(
             "wards"
           ),
         narcotic_tickets:
-          sql<number>`(SELECT SUM(${transactions.qty_remaining}) FROM ${transactions} INNER JOIN ${transactionTickets} ON ${transactions.ticket_id} = ${transactionTickets}.${transactionTickets.id} INNER JOIN ${drugs} ON ${transactions.item_id} = ${drugs}.${drugs.id} WHERE ${patients_view}.${patients_view.id} = ${transactionTickets}.${transactionTickets.patient_id} AND ${drugs.category} = 'مخدرات' GROUP BY ${transactionTickets}.${transactionTickets.patient_id})`.as(
+          sql<number>`(SELECT SUM(${transactions.qty_remaining}) FROM ${transactions} INNER JOIN ${transactionTickets} ON ${transactions.ticket_id} = ${transactionTickets}.${transactionTickets.id} INNER JOIN ${drugs} ON ${transactions.item_id} = ${drugs}.${drugs.id} WHERE ${patients_view}.${patients_view.file_number} = ${transactionTickets}.${transactionTickets.patient_id} AND ${drugs.category} = 'مخدرات' GROUP BY ${transactionTickets}.${transactionTickets.patient_id})`.as(
             "narcotic_tickets"
           ),
       })
@@ -320,7 +320,7 @@ export const getDispenses = query(
     const [patient] = await db
       .select()
       .from(patients_view)
-      .where(eq(patients_view.id, data.patientId));
+      .where(eq(patients_view.file_number, data.patientId));
 
     try {
       const [periodWard] = await db

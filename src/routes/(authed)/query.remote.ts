@@ -29,7 +29,7 @@ export const queryPatient = query(v.string(), async (query) => {
       queryType === "name"
         ? like(patients_view.name, fuzzyQuery(query))
         : queryType === "file_id"
-          ? eq(patients_view.id, query)
+          ? eq(patients_view.file_number, query)
           : like(patients_view.id_number, `${query}%`)
     )
     .orderBy(desc(patients_view.admission_date));
