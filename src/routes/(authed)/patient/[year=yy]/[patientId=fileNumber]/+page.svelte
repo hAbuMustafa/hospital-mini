@@ -49,7 +49,7 @@
   <tbody>
     <tr>
       <th>رقم القيد:</th>
-      <td class="pii">{patient.id}</td>
+      <td class="pii">{patient.file_number}</td>
 
       <th>{patient.id_type}:</th>
       <td class="pii">{patient.id_number}</td>
@@ -92,15 +92,18 @@
       <td colspan="4">
         <div class="actions-wrapper">
           {#if authState.user?.role === "admin" || authState.user?.role?.includes("-ph-")}
-            <a class="btn invoice" href="/invoice/create/{patient.id}">استخراج فاتورة</a>
+            <a class="btn invoice" href="/invoice/create/{patient.file_number}">
+              استخراج فاتورة
+            </a>
             <a
               class="btn tickets"
               href="/pharmacy/ticket?f={formatDate(patient.admission_date) +
                 'T00:00:00'}&t={formatDate(patient.discharge_date ?? new Date()) +
-                'T23:59:59'}&patient_id={patient.id}">عرض تذاكر الصرف</a
-            >
+                'T23:59:59'}&patient_id={patient.file_number}">
+              عرض تذاكر الصرف
+            </a>
             {#if !patient.discharge_date}
-              <a class="btn dispense" href="/dispense/{patient.id}">صرف</a>
+              <a class="btn dispense" href="/dispense/{patient.file_number}">صرف</a>
             {/if}
           {/if}
         </div>
@@ -111,8 +114,9 @@
 
 {#if transfers.length}
   <h2>
-    التحويلات الداخلية {#if transfers.length - 1}<small>({transfers.length - 1})</small
-      >{/if}
+    التحويلات الداخلية {#if transfers.length - 1}<small>
+        ({transfers.length - 1})
+      </small>{/if}
   </h2>
   <Timeline
     events={transfers}
@@ -122,8 +126,7 @@
       formatDate(dt, "YYYY/MM/DD (hh:mm A)").replace("AM", "ص").replace("PM", "م")}
     endEvent_label="خروج"
     endEvent_time={patient.discharge_date}
-    endEvent_subtitle={patient.discharge_reason}
-  />
+    endEvent_subtitle={patient.discharge_reason} />
 {:else}
   <h2>التحويلات الداخلية</h2>
   <p>لا توجد تحويلات مسجلة للمريض بين الأقسام</p>
@@ -144,10 +147,12 @@
       </tr>
     </thead>
     <tbody>
-      {#each otherAdmissions as p (p.id)}
+      {#each otherAdmissions as p (p.file_number)}
         <tr>
           <td>
-            <a href="/patient/{p.id}" class="btn pii" data-sveltekit-reload>{p.id}</a>
+            <a href="/patient/{p.file_number}" class="btn pii" data-sveltekit-reload>
+              {p.file_number}
+            </a>
           </td>
           <td>{formatDate(p.admission_date, "YYYY/MM/DD")}</td>
           <td>

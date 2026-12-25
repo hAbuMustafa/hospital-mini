@@ -41,7 +41,7 @@ export const patient = sqliteTable("patient", {
 });
 
 export const patientAdmissions = sqliteTable("patientAdmissions", {
-  id: text().primaryKey(),
+  file_number: text().primaryKey(),
   patient_id: int().references(() => patient.id),
   diagnosis: text(),
   admission_date: int({ mode: "timestamp" }),
@@ -166,7 +166,7 @@ export const invoices = sqliteTable("invoices", {
   id: int().primaryKey({ autoIncrement: true }),
   patient_id: text()
     .notNull()
-    .references(() => patientAdmissions.id, { onDelete: "cascade" }),
+    .references(() => patientAdmissions.file_number, { onDelete: "cascade" }),
   from: int({ mode: "timestamp" }).notNull(),
   to: int({ mode: "timestamp" }).notNull(),
   period_ward: text().notNull(),
@@ -222,7 +222,7 @@ GROUP BY patient_id
 );
 
 export const patients_view = sqliteView("patients_view", {
-  id: text().primaryKey(),
+  file_number: text().primaryKey(),
   name: text(),
   id_type: text(),
   id_number: text(),
@@ -241,7 +241,7 @@ export const patients_view = sqliteView("patients_view", {
 }).as(
   sql`
 SELECT 
-  a.id,
+  a.file_number,
   p.name,
   p.id_type,
   p.id_number,
@@ -259,9 +259,9 @@ SELECT
   a.referred_from
 FROM patientAdmissions a
 LEFT JOIN patient p ON a.patient_id = p.id
-LEFT JOIN patientTransfers t ON a.id = t.patient_id AND t.is_admission = 1
-LEFT JOIN patientDischarges d ON a.id = d.patient_id
-LEFT JOIN recentWards_view r ON a.id = r.patient_id
+LEFT JOIN patientTransfers t ON a.file_number = t.patient_id AND t.is_admission = 1
+LEFT JOIN patientDischarges d ON a.file_number = d.patient_id
+LEFT JOIN recentWards_view r ON a.file_number = r.patient_id
 `
 );
 

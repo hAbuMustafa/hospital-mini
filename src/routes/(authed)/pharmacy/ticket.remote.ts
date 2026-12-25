@@ -475,7 +475,10 @@ export const getUnlinkedTickets = query(async () => {
       patient_name: patient.name,
     })
     .from(transactionTickets)
-    .leftJoin(patientAdmissions, eq(transactionTickets.patient_id, patientAdmissions.id))
+    .leftJoin(
+      patientAdmissions,
+      eq(transactionTickets.patient_id, patientAdmissions.file_number)
+    )
     .leftJoin(patient, eq(patientAdmissions.patient_id, patient.id))
     .where(or(notLike(transactionTickets.patient_id, "%/%"), isNull(patient.name)));
 

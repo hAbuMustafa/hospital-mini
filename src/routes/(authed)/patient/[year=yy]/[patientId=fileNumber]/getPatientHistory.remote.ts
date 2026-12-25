@@ -9,7 +9,7 @@ export const getPatientData = query(v.string(), async (patientId) => {
   const [patient] = await db
     .select()
     .from(patients_view)
-    .where(eq(patients_view.id, patientId));
+    .where(eq(patients_view.file_number, patientId));
 
   if (!patient) return error(404, "المريض غير موجود");
 
@@ -34,7 +34,7 @@ export const getOtherAdmissions = query(
       .where(
         and(
           eq(patients_view.id_number, patientIdDocNumber),
-          ne(patients_view.id, patientId)
+          ne(patients_view.file_number, patientId)
         )
       )
       .orderBy(desc(patients_view.admission_date));

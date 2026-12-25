@@ -309,6 +309,13 @@
       "when": 1798149429693,
       "tag": "0043_glorious_iron_fist",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "6",
+      "when": 1798156863002,
+      "tag": "0044_new_forge",
+      "breakpoints": true
     }
   ]
 }

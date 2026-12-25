@@ -57,7 +57,10 @@ export const getNotUploadedNarcoticTickets = query(async () => {
       patient_name: patient.name,
     })
     .from(unsyncedNarcotics)
-    .leftJoin(patientAdmissions, eq(unsyncedNarcotics.patient_id, patientAdmissions.id))
+    .leftJoin(
+      patientAdmissions,
+      eq(unsyncedNarcotics.patient_id, patientAdmissions.file_number)
+    )
     .leftJoin(patient, eq(patientAdmissions.patient_id, patient.id));
 });
 
