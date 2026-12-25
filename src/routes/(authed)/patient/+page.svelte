@@ -109,10 +109,12 @@
       </tr>
     </thead>
     <tbody>
-      {#each patientsList as patient (patient.id)}
+      {#each patientsList as patient (patient.file_number)}
         <tr class:filtered-out={!qRegex.test(patient.name!)}>
           <td>
-            <a href="/patient/{patient.id}" class="btn pii">{patient.id}</a>
+            <a href="/patient/{patient.file_number}" class="btn pii">
+              {patient.file_number}
+            </a>
           </td>
           <td>
             <span class="patient-card">
@@ -163,10 +165,12 @@
 
           {#if isPharmacy}
             <td>
-              <a href="/invoice/create/{patient.id}" class="btn invoice">فاتورة</a>
+              <a href="/invoice/create/{patient.file_number}" class="btn invoice">
+                فاتورة
+              </a>
             </td>
             <td>
-              <a href="/dispense/{patient.id}" class="btn dispense">صرف</a>
+              <a href="/dispense/{patient.file_number}" class="btn dispense">صرف</a>
             </td>
           {/if}
         </tr>
