@@ -22,9 +22,8 @@
     } else if (onSelect) {
       onSelect();
     }
-  }}
->
-  <span class="pii"><Highlight text={patient.id} {query} /></span>
+  }}>
+  <span class="pii"><Highlight text={patient.file_number} {query} /></span>
   <strong class="pii"><Highlight text={patient.name!} {query} /></strong>
   <span>
     من <span class="date">{formatDate(patient.admission_date, "YYYY/MM/DD")}</span>

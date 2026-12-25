@@ -11,9 +11,8 @@
 <Combobox
   bind:query
   endpoint={queryPatient}
-  placeholder="اسم المريض/رقم الملف/ رقم الهوية"
->
+  placeholder="اسم المريض/رقم الملف/ رقم الهوية">
   {#snippet itemSnippet(patient: PatientT)}
-    <SelectItemPatient {patient} {query} href={`/patient/${patient.id}`} />
+    <SelectItemPatient {patient} {query} href={`/patient/${patient.file_number}`} />
   {/snippet}
 </Combobox>

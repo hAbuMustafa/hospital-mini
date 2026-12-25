@@ -48,8 +48,7 @@
       } else {
         resolve(true);
       }
-    })}
-  >
+    })}>
     <input {...linkTickets.fields.link_to_id.as("hidden", selectedId)} readonly />
 
     <h2>أسماء المرضى على التذاكر</h2>
@@ -69,8 +68,7 @@
               <input
                 id="name-{i}"
                 bind:group={selectedNames}
-                {...linkTickets.fields.patient_names.as("checkbox", patientName!)}
-              />
+                {...linkTickets.fields.patient_names.as("checkbox", patientName!)} />
             </td>
             <td>
               <label for="name-{i}">
@@ -103,8 +101,7 @@
         onclick={() => {
           selectedId = "";
           selectedPatientName = "";
-        }}
-      >
+        }}>
         {selectedId}
         {selectedPatientName}
       </button>
@@ -112,17 +109,15 @@
       <Combobox
         bind:query={patientQuery}
         endpoint={queryPatient}
-        placeholder="ربط التذاكر المختارة بالمريض"
-      >
+        placeholder="ربط التذاكر المختارة بالمريض">
         {#snippet itemSnippet(patient: PatientT)}
           <SelectItemPatient
             {patient}
             query={patientQuery}
             onSelect={() => {
-              selectedId = patient.id;
+              selectedId = patient.file_number;
               selectedPatientName = patient.name!;
-            }}
-          />
+            }} />
         {/snippet}
       </Combobox>
     {/if}
@@ -131,8 +126,7 @@
       type="submit"
       class="btn"
       value="حفظ"
-      disabled={!selectedId || !selectedNames.length}
-    />
+      disabled={!selectedId || !selectedNames.length} />
   </form>
 {:else}
   <p>لا يوجد لديك تذاكر تحتاج لربط 🎉🥳</p>
