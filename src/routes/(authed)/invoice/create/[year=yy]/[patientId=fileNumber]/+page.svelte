@@ -42,7 +42,7 @@
 
   let saving = $state(false);
 
-  let otherInvoices = $derived(await getPatientInvoices(patient.id));
+  let otherInvoices = $derived(await getPatientInvoices(patient.file_number));
 
   function getDate(date: Date | null) {
     return formatDate(date!, "YYYY/MM/DD (HH:mm)")
@@ -141,7 +141,7 @@
 
     <Dialog id="period-dispenses">
       {const dispenses = await getDispenses({
-        patientId: patient.id,
+        patientId: patient.file_number,
         fromDate: patient.transfers[from].from!,
         toDate: patient.transfers[to].to ?? new Date(),
       })}
@@ -158,8 +158,9 @@
       {:else}
         <span>
           لا يوجد منصرف ل{patient.name} في الفترة المحددة: من
-          <span class="from"
-            >{formatDate(patient.transfers[from].from!, "YYYY/MM/DD")}</span>
+          <span class="from">
+            {formatDate(patient.transfers[from].from!, "YYYY/MM/DD")}
+          </span>
           إلى
           <span class="to">
             {formatDate(patient.transfers[to].to ?? new Date(), "YYYY/MM/DD")}
@@ -218,7 +219,7 @@
     </select>
   {/if}
 
-  <input readonly {...createInvoice.fields.patientId.as("hidden", patient.id)} />
+  <input readonly {...createInvoice.fields.patientId.as("hidden", patient.file_number)} />
 
   <input
     readonly
@@ -379,7 +380,7 @@
 {/if}
 
 {#if ["admin", "health-economics-employee", "health-economics-pharmacist", "health-economics-manager"].some((r) => r === authState.user?.role)}
-  <DriveInvoices patientId={patient.id} />
+  <DriveInvoices patientId={patient.file_number} />
 {/if}
 
 <style>

@@ -46,7 +46,7 @@
     <tbody>
       <tr>
         <th>رقم القيد:</th>
-        <td class="pii">{patient.id}</td>
+        <td class="pii">{patient.file_number}</td>
 
         <th>مدة الإقامة:</th>
         <td>
@@ -108,8 +108,7 @@
 
 <table
   class="invoice-items"
-  class:hide-in-print={!invoice.is_closed || invoice.is_cancelled}
->
+  class:hide-in-print={!invoice.is_closed || invoice.is_cancelled}>
   <colgroup>
     <col />
     {#if !patient.insured}
