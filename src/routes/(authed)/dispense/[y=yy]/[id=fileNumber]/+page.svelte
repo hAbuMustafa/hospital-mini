@@ -34,13 +34,13 @@
   if (isForNonRegisteredPatient && !nonregisteredPatientName && browser) goto("/");
 
   const patient = isForNonRegisteredPatient
-    ? { id: nonregisteredPatientName }
+    ? { file_number: nonregisteredPatientName }
     : await getPatient(patientId);
 
   const isRegisteredPatient = "name" in patient;
 
   const getLastDispensed = async (itemId: number) =>
-    await getItemLastDispensed({ patientId: patient.id, itemId });
+    await getItemLastDispensed({ patientId: patient.file_number, itemId });
 
   if (isRegisteredPatient && patient?.discharge_date !== null && browser) {
     goto("/patient");
@@ -91,7 +91,7 @@
           </span>
         {/if}
         <span class="patient_name">
-          <a href="/patient/{patient.id}" class="patient_link pii">
+          <a href="/patient/{patient.file_number}" class="patient_link pii">
             {patient.name}
           </a>
         </span>
@@ -110,7 +110,7 @@
           </span>
         {/if}
       {:else}
-        <span class="not-yet-registered">"{patient.id}" مريض غير مسجل</span>
+        <span class="not-yet-registered">"{patient.file_number}" مريض غير مسجل</span>
       {/if}
     </h1>
 
@@ -147,10 +147,12 @@
           class:already-selected={ticketDrugs.findIndex((item) => item.id === drug.id) >
             -1}
           onclick={() => selectDrug(drug)}>
-          <strong class="name-ar"
-            ><Highlight text={drug.name_ar!} query={drugQuery} /></strong>
-          <span class="name"
-            ><Highlight text={drug.tradename_ar!} query={drugQuery} /></span>
+          <strong class="name-ar">
+            <Highlight text={drug.name_ar!} query={drugQuery} />
+          </strong>
+          <span class="name">
+            <Highlight text={drug.tradename_ar!} query={drugQuery} />
+          </span>
           <span class="price">{drug.price_resale?.toFixed(3)} جنيه</span>
           <span class="stock">
             <span>الرصيد:</span>
@@ -206,7 +208,7 @@
         saving = false;
       }
     })}>
-    <input {...postTicket.fields.patientId.as("hidden", patient.id)} />
+    <input {...postTicket.fields.patientId.as("hidden", patient.file_number)} />
 
     <table class="ticket-items">
       <colgroup>
@@ -284,17 +286,20 @@
                   </button>
 
                   <Dialog id="item-{drug.id}-dialog">
-                    <h4 class="pii">{"name" in patient ? patient.name : patient.id}</h4>
+                    <h4 class="pii">
+                      {"name" in patient ? patient.name : patient.file_number}
+                    </h4>
                     <h5>{drug.name_ar}</h5>
 
                     <ul>
                       {#each drug.lastDispensed as dispense, dd (dispense.ticketId)}
                         <li>
                           <span class="old-amount">{dispense.qty}</span>
-                          <span class="old-amount-time"
-                            >{formatDate(dispense.timestamp!, "YYYY/MM/DD hh:mm:ss A")
+                          <span class="old-amount-time">
+                            {formatDate(dispense.timestamp!, "YYYY/MM/DD hh:mm:ss A")
                               .replace("AM", "ص")
-                              .replace("PM", "م")}</span>
+                              .replace("PM", "م")}
+                          </span>
                           <span>(#{dispense.ticketId})</span>
                         </li>
                       {/each}

@@ -39,11 +39,11 @@ export const getPatient = query(v.string(), async (patientId) => {
   const [patient] = await db
     .select()
     .from(patients_view)
-    .where(eq(patients_view.id, patientId));
+    .where(eq(patients_view.file_number, patientId));
 
   if (!patient) {
     return {
-      id: patientId,
+      file_number: patientId,
     };
   } else {
     return patient;
@@ -249,7 +249,10 @@ export const getTickets = query(
         user_name: user.name,
       })
       .from(transactionTickets)
-      .leftJoin(patients_view, eq(transactionTickets.patient_id, patients_view.id))
+      .leftJoin(
+        patients_view,
+        eq(transactionTickets.patient_id, patients_view.file_number)
+      )
       .leftJoin(user, eq(transactionTickets.user_id, user.id))
       .where(
         and(
@@ -302,7 +305,7 @@ export const getTicket = query(v.number(), async (ticketId) => {
       store_id: transactionTickets.store_id,
     })
     .from(transactionTickets)
-    .leftJoin(patients_view, eq(transactionTickets.patient_id, patients_view.id))
+    .leftJoin(patients_view, eq(transactionTickets.patient_id, patients_view.file_number))
     .leftJoin(user, eq(transactionTickets.user_id, user.id))
     .where(eq(transactionTickets.id, ticketId));
 
@@ -339,7 +342,7 @@ export const getTicketForReturn = query(v.number(), async (ticketNumber) => {
       ticket_id: transactionTickets.id,
       timestamp: transactionTickets.timestamp,
       user_name: user.name,
-      patient_id: patients_view.id,
+      patient_id: patients_view.file_number,
       patient_name: patients_view.name,
       item_id: drugs.id,
       item_name: drugs.name_ar,
@@ -364,7 +367,7 @@ export const getTicketForReturn = query(v.number(), async (ticketNumber) => {
       )
     )
     .leftJoin(transactions, eq(transactions.ticket_id, transactionTickets.id))
-    .leftJoin(patients_view, eq(transactionTickets.patient_id, patients_view.id))
+    .leftJoin(patients_view, eq(transactionTickets.patient_id, patients_view.file_number))
     .leftJoin(drugs, eq(transactions.item_id, drugs.id))
     .leftJoin(user, eq(transactionTickets.user_id, user.id));
 
@@ -496,7 +499,7 @@ export const linkTickets = form(
     const [patient] = await db
       .select()
       .from(patients_view)
-      .where(eq(patients_view.id, data.link_to_id));
+      .where(eq(patients_view.file_number, data.link_to_id));
 
     if (!patient) invalid("لا يوجد مريض بالملف المختار");
 
